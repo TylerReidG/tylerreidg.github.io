@@ -242,11 +242,27 @@ nav.tabs a[aria-current=page]{color:var(--lake);font-weight:700}
 .facts dd{margin:0;font-size:16px;font-weight:500}
 .facts dd small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
 .sh p.d{margin:0 0 18px;max-width:60ch}
+/* Add to home screen invitation */
+#a2hs{position:fixed;inset:0;z-index:25;display:flex;align-items:flex-end;justify-content:center;background:rgb(6 22 28/.55)}
+#a2hs[hidden]{display:none}
+.a2h{display:flex;gap:14px;align-items:center;margin:0 44px 18px 0}
+.a2h svg{width:60px;height:60px;border-radius:14px;flex:none}
+.sh .a2h h2{margin:0 0 4px;font-size:24px;line-height:1.1}
+.a2h p{margin:0;color:var(--mute);font-size:14.5px}
+.a2s{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.a2s li{display:flex;align-items:center;gap:12px;font-size:15.5px;line-height:1.3}
+.a2s li>svg{width:84px;height:56px;flex:none;border-radius:12px;background:var(--soft)}
+.a2s .n{font:400 22px/1 var(--disp);color:var(--acc);width:14px;flex:none;text-align:center}
+.a2s .f{fill:var(--bg)}.a2s .m{fill:var(--line)}.a2s .af{fill:var(--acc)}
+.a2s .a{fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.a2s small{display:block;color:var(--mute);font-size:13px}
+.a2no{display:block;width:100%;min-height:48px;margin-top:6px;border:0;background:none;color:var(--mute);font-weight:600;font-size:15px}
 #zoom{position:fixed;inset:0;z-index:30;background:rgb(4 14 18/.94);display:grid;place-items:center;padding:12px;border:0;width:100%}
 #zoom img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
 </style>
 <div id="sheet" hidden></div>
 <button id="zoom" hidden aria-label="Close poster"></button>
+<div id="a2hs" hidden></div>
 
 <script>
 {
@@ -473,6 +489,45 @@ function showView(v){
 const route=()=>showView(VIEWS[location.hash.slice(1)]||'cal');
 addEventListener('hashchange',route);
 
+/* Add to home screen. Offered once someone has used the calendar for two minutes, on a phone, in a browser tab of its own.
+   Android gives a one-tap install when it can; everywhere else the steps are shown as pictures. Asked twice at most, a week apart. */
+(()=>{
+  const el=$('#a2hs'),st=store.get('qp-a2',{n:0,t:0}),ua=navigator.userAgent;
+  const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+  const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(self!==top||installed||!(ios||android)||st.done||st.n>=2||Date.now()-st.t<7*864e5)return;
+  let used=+store.get('qp-use',0)||0,last=Date.now(),dp=null;
+  const mark=(x,y,w)=>`<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 18 18"><rect width="18" height="18" fill="#ead9bd"/><circle cx="13" cy="5" r="1.7" fill="#d98a4e"/><path d="M0 14L6 6.5l3 4 2.6-3.2L18 14z" fill="#565b41"/><rect y="13.5" width="18" height="4.5" fill="#1f5f6b"/></svg>`;
+  const pics={
+    share:'<svg viewBox="0 0 84 56" aria-hidden="true"><path class="a" d="M42 32V11M35 17l7-7 7 7M33 25v17a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V25"/></svg>',
+    dots:'<svg viewBox="0 0 84 56" aria-hidden="true"><circle class="af" cx="42" cy="14" r="3.6"/><circle class="af" cx="42" cy="28" r="3.6"/><circle class="af" cx="42" cy="42" r="3.6"/></svg>',
+    row:'<svg viewBox="0 0 84 56" aria-hidden="true"><rect class="f" x="7" y="5" width="70" height="13" rx="4"/><rect class="m" x="13" y="10" width="34" height="3" rx="1.5"/><rect class="f" x="7" y="21.5" width="70" height="13" rx="4"/><rect class="a" x="7" y="21.5" width="70" height="13" rx="4"/><rect class="a" x="12.5" y="24" width="8" height="8" rx="2" style="stroke-width:1.6"/><path class="a" d="M16.5 26v4M14.5 28h4" style="stroke-width:1.6"/><rect class="af" x="26" y="26.5" width="40" height="3" rx="1.5"/><rect class="f" x="7" y="38" width="70" height="13" rx="4"/><rect class="m" x="13" y="43" width="26" height="3" rx="1.5"/></svg>',
+    home:`<svg viewBox="0 0 84 56" aria-hidden="true"><rect class="m" x="9" y="7" width="18" height="18" rx="5"/><rect class="m" x="57" y="7" width="18" height="18" rx="5"/><rect class="m" x="9" y="31" width="18" height="18" rx="5"/><rect class="m" x="33" y="31" width="18" height="18" rx="5"/><rect class="m" x="57" y="31" width="18" height="18" rx="5"/><clipPath id="a2c"><rect x="33" y="7" width="18" height="18" rx="5"/></clipPath><g clip-path="url(#a2c)">${mark(33,7,18)}</g><rect class="a" x="33" y="7" width="18" height="18" rx="5" style="stroke-width:1.6"/></svg>`};
+  const step=(n,pic,text)=>`<li><span class="n">${n}</span>${pic}<span>${text}</span></li>`;
+  const close=()=>{el.hidden=true;el.innerHTML=''};
+  function show(){
+    const steps=dp?'':ios
+      ?step(1,pics.share,'Tap <b>Share</b> in your browser\'s bar.<small>On newer iPhones, tap ••• first.</small>')+step(2,pics.row,'Choose <b>Add to Home Screen</b>.')+step(3,pics.home,'Tap <b>Add</b>. Qué Pasa sits with your apps.')
+      :step(1,pics.dots,'Tap the <b>menu</b> at the top right of your browser.')+step(2,pics.row,'Choose <b>Add to Home screen</b>.')+step(3,pics.home,'Tap <b>Add</b>. Qué Pasa sits with your apps.');
+    el.innerHTML=`<div class="sh" role="dialog" aria-modal="true" aria-labelledby="a2t"><button class="x" id="a2x" aria-label="Close">×</button><div class="shb">
+      <div class="a2h">${mark(0,0,60)}<div><h2 id="a2t">Add Qué Pasa to your home screen</h2><p>Open today's events in one tap.</p></div></div>
+      ${dp?`<ol class="a2s">${step('',pics.home,'Qué Pasa sits with your apps, like any other app.')}</ol><button class="go" id="a2go">Add to home screen</button>`:`<ol class="a2s">${steps}</ol>`}
+      <button class="a2no" id="a2no">Not now</button></div></div>`;
+    el.hidden=false;store.set('qp-a2',{n:st.n+1,t:Date.now()});$('#a2x').focus();
+  }
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+  addEventListener('appinstalled',()=>{store.set('qp-a2',{done:1});close()});
+  el.addEventListener('click',e=>{
+    if(e.target.id==='a2go'&&dp){dp.prompt();dp.userChoice.then(r=>{if(r.outcome==='accepted')store.set('qp-a2',{done:1})}).catch(()=>{});dp=null;close();return}
+    if(e.target===el||e.target.id==='a2x'||e.target.id==='a2no')close();
+  });
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!el.hidden)close()});
+  /* Count only time with the page in view; a long gap means the phone slept. */
+  const tick=setInterval(()=>{
+    const t=Date.now();if(document.visibilityState==='visible'&&t-last<5000)used+=(t-last)/1000;last=t;store.set('qp-use',Math.round(used));
+    if(used>=120&&sheet.hidden&&zoom.hidden){clearInterval(tick);show()}
+  },2000);
+})();
 renderStrip();renderFilters();renderCal();renderHosts();renderSubs();route();
 new ResizeObserver(()=>{if(!cal.hidden)size()}).observe(cal);
 requestAnimationFrame(()=>{size();toNow()});
