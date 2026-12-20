@@ -5,7 +5,7 @@ GitHub account TylerReidG (repo `TylerReidG/tylerreidg.github.io`). Nothing here
 
 - `vanclanperu2027/index.html` -> https://tylerreidg.github.io/vanclanperu2027/
 - `peru-2027/` -> redirect to /vanclanperu2027/ (old link, kept so shared links still work)
-- `que-pasa/` -> https://tylerreidg.github.io/que-pasa/ (events calendar for Lake Atitlán; printed QR codes point here, so keep the folder name)
+- The Qué Pasa events calendar moved to its own site, https://quepasaatitlan.com (repository TylerReidG/quepasaatitlan). The old `que-pasa/` folder was removed on 2026-12-20.
 
 ## How publishing works
 
