@@ -87,8 +87,8 @@ input.ans{height:42px}textarea.ans{height:84px}
     <p class="intro" id="intro">Ten quick questions about your year. You finish with one picture to keep, and to trade with a friend.</p>
 
     <section class="step" data-side="night">
-      <label class="ask" for="song">Which song was your <span data-y="0">2026</span>?</label>
-      <input class="ans" id="song" type="text" maxlength="50" enterkeyhint="next" placeholder="Song, artist">
+      <label class="ask" for="happiest">Where were you happiest in <span data-y="0">2026</span>?</label>
+      <input class="ans" id="happiest" type="text" maxlength="50" enterkeyhint="next" placeholder="A place, a table, a trail">
     </section>
 
     <section class="step" data-side="night" hidden>
@@ -184,7 +184,7 @@ input.ans{height:42px}textarea.ans{height:84px}
 <script>
 const LINK = location.origin + location.pathname;
 const $ = id => document.getElementById(id);
-const IDS = ['song','surprise','win1','win2','win3','grateful','taught','excited','more','dream','word','name'];
+const IDS = ['happiest','surprise','win1','win2','win3','grateful','taught','excited','more','dream','word','name'];
 const now = new Date();
 const Y0 = now.getMonth() >= 9 ? now.getFullYear() : now.getFullYear() - 1, Y1 = Y0 + 1;
 document.querySelectorAll('[data-y]').forEach(e => { e.textContent = e.dataset.y === '0' ? Y0 : Y1; });
@@ -327,7 +327,7 @@ function draw() {
   }
 
   let y = 250;
-  y = block(ctx, y, 'My song of the year', val('song'), 1, true);
+  y = block(ctx, y, 'Where I was happiest', val('happiest'), 1, true);
   y = block(ctx, y, 'A happy surprise', val('surprise'), 2, true);
   y = block(ctx, y, 'Three wins I’m celebrating', [val('win1'), val('win2'), val('win3')], 3, true);
   y = block(ctx, y, 'Someone I’m grateful for, and why', val('grateful'), 2, true);
