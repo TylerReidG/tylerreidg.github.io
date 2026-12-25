@@ -87,18 +87,18 @@ input.ans{height:42px}textarea.ans{height:84px}
     <p class="intro" id="intro">Ten quick questions about your year. You finish with one picture to keep, and to trade with a friend.</p>
 
     <section class="step" data-side="night">
-      <label class="ask" for="happiest">Where were you happiest in <span data-y="0">2026</span>?</label>
-      <input class="ans" id="happiest" type="text" maxlength="50" enterkeyhint="next" placeholder="A place, a table, a trail">
+      <label class="ask" for="chapter">If <span data-y="0">2026</span> were a chapter, what would you call it?</label>
+      <input class="ans" id="chapter" type="text" maxlength="50" enterkeyhint="next" placeholder="The year I…">
     </section>
 
     <section class="step" data-side="night" hidden>
-      <label class="ask" for="surprise">What was a happy surprise this year?</label>
-      <textarea class="ans" id="surprise" maxlength="105" enterkeyhint="next" placeholder="Something good you did not see coming"></textarea>
+      <label class="ask" for="surprise">What turned out better than you expected?</label>
+      <textarea class="ans" id="surprise" maxlength="105" enterkeyhint="next" placeholder="A plan, a risk, a person, a move"></textarea>
     </section>
 
     <section class="step" data-side="night" hidden>
       <fieldset>
-        <legend class="ask">Name three wins from <span data-y="0">2026</span>.</legend>
+        <legend class="ask">Which three wins do you want to remember?</legend>
         <div class="wins">
           <div class="win"><input class="ans" id="win1" type="text" maxlength="48" enterkeyhint="next" aria-label="Win 1" placeholder="Big or small, it counts"></div>
           <div class="win"><input class="ans" id="win2" type="text" maxlength="48" enterkeyhint="next" aria-label="Win 2"></div>
@@ -108,28 +108,28 @@ input.ans{height:42px}textarea.ans{height:84px}
     </section>
 
     <section class="step" data-side="night" hidden>
-      <label class="ask" for="grateful">Who are you grateful for, and why?</label>
-      <textarea class="ans" id="grateful" maxlength="105" enterkeyhint="next" placeholder="A name, and one reason"></textarea>
+      <label class="ask" for="grateful">Who made your year better, and how?</label>
+      <textarea class="ans" id="grateful" maxlength="105" enterkeyhint="next" placeholder="A name, and what they did"></textarea>
     </section>
 
     <section class="step" data-side="night" hidden>
-      <label class="ask" for="taught">What did this year teach you?</label>
-      <textarea class="ans" id="taught" maxlength="105" enterkeyhint="next" placeholder="About yourself, people or life"></textarea>
+      <label class="ask" for="taught">What do you know now that you did not know in January?</label>
+      <textarea class="ans" id="taught" maxlength="105" enterkeyhint="next" placeholder="About yourself, people or work"></textarea>
     </section>
 
     <section class="step" data-side="dawn" hidden>
-      <label class="ask" for="excited">What are you most excited for in <span data-y="1">2027</span>?</label>
+      <label class="ask" for="excited">What are you looking forward to most in <span data-y="1">2027</span>?</label>
       <textarea class="ans" id="excited" maxlength="105" enterkeyhint="next" placeholder="A trip, a person, a plan"></textarea>
     </section>
 
     <section class="step" data-side="dawn" hidden>
-      <label class="ask" for="more">What do you want more of?</label>
+      <label class="ask" for="more">What do you want to make more room for?</label>
       <input class="ans" id="more" type="text" maxlength="50" enterkeyhint="next" placeholder="Slow mornings, music, time outside">
     </section>
 
     <section class="step" data-side="dawn" hidden>
-      <label class="ask" for="dream">Where do you dream of being in five years?</label>
-      <textarea class="ans" id="dream" maxlength="105" enterkeyhint="next" placeholder="Big is allowed"></textarea>
+      <label class="ask" for="dream">If the next five years go well, what does your life look like?</label>
+      <textarea class="ans" id="dream" maxlength="105" enterkeyhint="next" placeholder="Say it like it already happened"></textarea>
     </section>
 
     <section class="step" data-side="dawn" hidden>
@@ -184,7 +184,7 @@ input.ans{height:42px}textarea.ans{height:84px}
 <script>
 const LINK = location.origin + location.pathname;
 const $ = id => document.getElementById(id);
-const IDS = ['happiest','surprise','win1','win2','win3','grateful','taught','excited','more','dream','word','name'];
+const IDS = ['chapter','surprise','win1','win2','win3','grateful','taught','excited','more','dream','word','name'];
 const now = new Date();
 const Y0 = now.getMonth() >= 9 ? now.getFullYear() : now.getFullYear() - 1, Y1 = Y0 + 1;
 document.querySelectorAll('[data-y]').forEach(e => { e.textContent = e.dataset.y === '0' ? Y0 : Y1; });
@@ -327,11 +327,11 @@ function draw() {
   }
 
   let y = 250;
-  y = block(ctx, y, 'Where I was happiest', val('happiest'), 1, true);
-  y = block(ctx, y, 'A happy surprise', val('surprise'), 2, true);
-  y = block(ctx, y, 'Three wins I’m celebrating', [val('win1'), val('win2'), val('win3')], 3, true);
-  y = block(ctx, y, 'Someone I’m grateful for, and why', val('grateful'), 2, true);
-  y = block(ctx, y, 'Something this year taught me', val('taught'), 2, true);
+  y = block(ctx, y, 'If this year were a chapter, I’d call it', val('chapter'), 1, true);
+  y = block(ctx, y, 'What turned out better than I expected', val('surprise'), 2, true);
+  y = block(ctx, y, 'Three wins I want to remember', [val('win1'), val('win2'), val('win3')], 3, true);
+  y = block(ctx, y, 'Who made my year better, and how', val('grateful'), 2, true);
+  y = block(ctx, y, 'What I know now that I didn’t in January', val('taught'), 2, true);
 
   /* The sun on the seam */
   const sx = 884, sy = SEAM + 112, sr = 126;
@@ -355,9 +355,9 @@ function draw() {
   ctx.fillText('looking ahead', X + nw + 14, SEAM + 172);
 
   y = SEAM + 232;
-  y = block(ctx, y, 'What I’m most excited for', val('excited'), 2, false);
-  y = block(ctx, y, 'One thing I want more of', val('more'), 1, false);
-  y = block(ctx, y, 'My dream for five years from now', val('dream'), 2, false);
+  y = block(ctx, y, 'What I’m looking forward to most', val('excited'), 2, false);
+  y = block(ctx, y, 'What I want to make more room for', val('more'), 1, false);
+  y = block(ctx, y, 'If the next five years go well', val('dream'), 2, false);
 
   ctx.font = `400 24px ${SANS}`; ctx.fillStyle = C.soft;
   ctx.textAlign = 'left';
