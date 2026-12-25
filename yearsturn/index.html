@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year's turn: one page for your year</title>
+<meta name="description" content="Ten quick questions about your year, one per screen. You finish with one picture to keep, and to trade with a friend.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1E2749" id="theme">
+<meta property="og:type" content="website">
+<meta property="og:title" content="One page for your year">
+<meta property="og:description" content="Ten quick questions. Five minutes. One picture to keep, and to trade with a friend.">
+<meta property="og:url" content="https://tylerreidg.github.io/yearsturn/">
+<meta property="og:image" content="https://tylerreidg.github.io/yearsturn/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500..700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one question per screen in a left-aligned column. The screen is night for the year behind and turns to dawn for the year ahead. */
+:root{--night:#1E2749;--star:#F4EFE6;--lilac:#B4B3DA;--dawn:#FBE3CF;--ink:#1E2749;--soft:#5B5F86;--sun:#F4A93B;
+--sans:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;--hand:"Caveat","Bradley Hand","Segoe Print",cursive;color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--star);font:400 17px/1.5 var(--sans)}
+.col{position:relative;max-width:520px;margin-inline:auto;padding-inline:24px}
+h1,h2,h3,p,fieldset,legend{margin:0;padding:0;border:0}
+h2,h3,.ask{text-wrap:balance}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--sun);outline-offset:4px;border-radius:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{--bg:var(--night);--fg:var(--star);--lab:var(--lilac);--rule:rgba(180,179,218,.42);--btn:var(--sun);--btn-fg:var(--ink);
+position:relative;min-height:100%;padding:22px 0 56px;background-color:var(--bg);color:var(--fg);transition:background-color .7s ease,color .7s ease}
+.app.dawn{--bg:var(--dawn);--fg:var(--ink);--lab:var(--soft);--rule:rgba(30,39,73,.28);--btn:var(--ink);--btn-fg:var(--star)}
+.app::before{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .7s ease;
+background-image:radial-gradient(1.6px 1.6px at 9% 120px,rgba(244,239,230,.8) 50%,transparent 52%),radial-gradient(1.2px 1.2px at 34% 64px,rgba(244,239,230,.5) 50%,transparent 52%),radial-gradient(2px 2px at 81% 104px,rgba(244,239,230,.7) 50%,transparent 52%),radial-gradient(1.2px 1.2px at 93% 300px,rgba(244,239,230,.5) 50%,transparent 52%),radial-gradient(1.5px 1.5px at 62% 420px,rgba(244,239,230,.4) 50%,transparent 52%),radial-gradient(1.4px 1.4px at 16% 520px,rgba(244,239,230,.4) 50%,transparent 52%),radial-gradient(1.3px 1.3px at 74% 600px,rgba(244,239,230,.35) 50%,transparent 52%)}
+.app.dawn::before{opacity:0}
+.top{display:flex;justify-content:space-between;align-items:baseline;font:600 15px/1 var(--sans);color:var(--lab)}
+.count{font-variant-numeric:tabular-nums;font-weight:500}
+.track{height:3px;margin-top:14px;border-radius:2px;background:var(--rule);overflow:hidden}
+.fill{height:100%;width:10%;border-radius:2px;background:var(--sun);transition:width .35s ease}
+.app.dawn .fill{background:var(--ink)}
+.intro{margin-top:30px;max-width:34ch;color:var(--lab)}
+.step{margin-top:40px;min-width:0}
+.intro + .step{margin-top:22px}
+.step.in{animation:in .28s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.ask{display:block;font:800 clamp(31px,8.6vw,40px)/1.06 var(--sans);letter-spacing:-.03em}
+.ans{display:block;width:100%;margin:22px 0 0;padding:0;border:0;border-radius:0;background:none;color:inherit;resize:none;overflow:hidden;font:600 28px/42px var(--hand);
+background-image:linear-gradient(to bottom,transparent 40.5px,var(--rule) 40.5px);background-size:100% 42px;background-attachment:local}
+input.ans{height:42px}textarea.ans{height:84px}
+.ans::placeholder{color:var(--lab);opacity:.6;font-weight:500}
+.ans:focus-visible{outline:0;background-image:linear-gradient(to bottom,transparent 40px,var(--sun) 40px)}
+.app.dawn .ans:focus-visible{background-image:linear-gradient(to bottom,transparent 40px,var(--ink) 40px)}
+.wins{display:grid;margin-top:22px}
+.win{display:flex;align-items:center;gap:12px}
+.win::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.win .ans{margin-top:0}
+.sun{width:214px;height:214px;margin:34px 0 0 14px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 14px rgba(244,169,59,.26);display:grid;place-items:center}
+.sun input{width:164px;padding:0 0 2px;border:0;border-bottom:2px solid rgba(30,39,73,.45);border-radius:0;background:none;color:var(--ink);text-align:center;font:700 38px/1.2 var(--hand)}
+.sun input::placeholder{color:rgba(30,39,73,.5);font-weight:500}
+.sun input:focus-visible{outline:0;border-bottom-color:var(--ink)}
+.nav{display:flex;gap:12px;margin-top:34px}
+.next{flex:1;padding:17px 20px;border:0;border-radius:14px;background:var(--btn);color:var(--btn-fg);font:700 18px/1 var(--sans);transition:background-color .7s ease,color .7s ease}
+.next:active{transform:translateY(1px)}
+.next:disabled{opacity:.7}
+.back{padding:17px 20px;border:0;border-radius:14px;background:none;color:var(--fg);font:600 17px/1 var(--sans);box-shadow:inset 0 0 0 1.5px var(--rule)}
+.msg{min-height:24px;margin-top:12px;font-weight:600}
+.private{margin-top:4px;font-size:14.5px;color:var(--lab);max-width:44ch}
+</style>
+<main class="app" id="app">
+  <div class="col">
+    <div class="top"><span>Year's turn</span><span class="count" id="count">1 of 10</span></div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+
+    <p class="intro" id="intro">Ten quick questions about your year. You finish with one picture to keep, and to trade with a friend.</p>
+
+    <section class="step" data-side="night">
+      <label class="ask" for="song">Which song was your <span data-y="0">2026</span>?</label>
+      <input class="ans" id="song" type="text" maxlength="50" enterkeyhint="next" placeholder="Song, artist">
+    </section>
+
+    <section class="step" data-side="night" hidden>
+      <label class="ask" for="surprise">What was a happy surprise this year?</label>
+      <textarea class="ans" id="surprise" maxlength="105" enterkeyhint="next" placeholder="Something good you did not see coming"></textarea>
+    </section>
+
+    <section class="step" data-side="night" hidden>
+      <fieldset>
+        <legend class="ask">Name three wins from <span data-y="0">2026</span>.</legend>
+        <div class="wins">
+          <div class="win"><input class="ans" id="win1" type="text" maxlength="48" enterkeyhint="next" aria-label="Win 1" placeholder="Big or small, it counts"></div>
+          <div class="win"><input class="ans" id="win2" type="text" maxlength="48" enterkeyhint="next" aria-label="Win 2"></div>
+          <div class="win"><input class="ans" id="win3" type="text" maxlength="48" enterkeyhint="next" aria-label="Win 3"></div>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="step" data-side="night" hidden>
+      <label class="ask" for="grateful">Who are you grateful for, and why?</label>
+      <textarea class="ans" id="grateful" maxlength="105" enterkeyhint="next" placeholder="A name, and one reason"></textarea>
+    </section>
+
+    <section class="step" data-side="night" hidden>
+      <label class="ask" for="taught">What did this year teach you?</label>
+      <textarea class="ans" id="taught" maxlength="105" enterkeyhint="next" placeholder="About yourself, people or life"></textarea>
+    </section>
+
+    <section class="step" data-side="dawn" hidden>
+      <label class="ask" for="excited">What are you most excited for in <span data-y="1">2027</span>?</label>
+      <textarea class="ans" id="excited" maxlength="105" enterkeyhint="next" placeholder="A trip, a person, a plan"></textarea>
+    </section>
+
+    <section class="step" data-side="dawn" hidden>
+      <label class="ask" for="more">What do you want more of?</label>
+      <input class="ans" id="more" type="text" maxlength="50" enterkeyhint="next" placeholder="Slow mornings, music, time outside">
+    </section>
+
+    <section class="step" data-side="dawn" hidden>
+      <label class="ask" for="dream">Where do you dream of being in five years?</label>
+      <textarea class="ans" id="dream" maxlength="105" enterkeyhint="next" placeholder="Big is allowed"></textarea>
+    </section>
+
+    <section class="step" data-side="dawn" hidden>
+      <label class="ask" for="word">Pick one word for your <span data-y="1">2027</span>.</label>
+      <div class="sun"><input id="word" type="text" maxlength="14" enterkeyhint="next" placeholder="your word" autocapitalize="none"></div>
+    </section>
+
+    <section class="step" data-side="dawn" hidden>
+      <label class="ask" for="name">Last one. What's your first name?</label>
+      <input class="ans" id="name" type="text" maxlength="18" enterkeyhint="done" autocomplete="given-name" autocapitalize="words" placeholder="It goes at the top of your page">
+    </section>
+
+    <div class="nav">
+      <button class="back" id="back" type="button" hidden>Back</button>
+      <button class="next" id="next" type="button">Next</button>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+    <p class="private" id="private" hidden>Your answers stay on this device. The picture is made right here, and nothing is sent anywhere.</p>
+  </div>
+</main>
+
+<style>
+.result{background:var(--night);color:var(--star);padding:36px 0 64px;min-height:100%}
+.result h2{font:800 36px/1.05 var(--sans);letter-spacing:-.03em}
+.result h3{font:700 22px/1.15 var(--sans);margin-top:44px}
+.result p{margin-top:12px;max-width:40ch}
+.hold{color:var(--lilac)}
+#card{display:block;width:100%;max-width:340px;height:auto;margin-top:24px;border-radius:18px;box-shadow:0 18px 50px rgba(8,12,30,.55);-webkit-touch-callout:default;user-select:auto}
+.btn{display:block;width:100%;max-width:340px;margin-top:18px;padding:16px 20px;border:0;border-radius:14px;background:var(--sun);color:var(--ink);font:700 17px/1 var(--sans)}
+.btn.quiet{background:none;color:var(--star);box-shadow:inset 0 0 0 1.5px rgba(180,179,218,.6)}
+.note{padding:16px 18px;border-radius:14px;background:rgba(180,179,218,.14);font:600 23px/1.3 var(--hand);user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+.result .msg{color:var(--lilac)}
+</style>
+<section class="result" id="result" hidden>
+  <div class="col">
+    <h2 id="result-title" tabindex="-1">Your page is ready.</h2>
+    <img id="card" alt="Your finished page" width="1080" height="1920">
+    <button class="btn" id="save" type="button">Save my page</button>
+    <p class="hold">You can also press and hold the picture to save it.</p>
+    <p class="msg" id="save-msg" role="status"></p>
+
+    <h3>Now trade it</h3>
+    <p>Send your page to two or three close friends with this note. When their pages come back, you get to read their year too.</p>
+    <p class="note" id="note"></p>
+    <button class="btn" id="copy" type="button">Copy note</button>
+    <button class="btn quiet" id="edit" type="button">Change my answers</button>
+  </div>
+</section>
+
+<canvas id="cv" width="1080" height="1920" hidden></canvas>
+
+<script>
+const LINK = location.origin + location.pathname;
+const $ = id => document.getElementById(id);
+const IDS = ['song','surprise','win1','win2','win3','grateful','taught','excited','more','dream','word','name'];
+const now = new Date();
+const Y0 = now.getMonth() >= 9 ? now.getFullYear() : now.getFullYear() - 1, Y1 = Y0 + 1;
+document.querySelectorAll('[data-y]').forEach(e => { e.textContent = e.dataset.y === '0' ? Y0 : Y1; });
+
+/* ---------- One question at a time ---------- */
+const app = $('app'), steps = [...document.querySelectorAll('.step')], LAST = steps.length - 1;
+let cur = 0;
+const fields = i => [...steps[i].querySelectorAll('input,textarea')];
+function grow(t) { if (!t.offsetParent) return; t.style.height = 'auto'; t.style.height = Math.max(84, Math.ceil(t.scrollHeight / 42) * 42) + 'px'; }
+function nextLabel() { $('next').textContent = cur === LAST ? 'Make my page' : cur === 0 || fields(cur).some(f => f.value.trim()) ? 'Next' : 'Skip'; }
+function show(i, opts = {}) {
+  cur = Math.max(0, Math.min(LAST, i));
+  steps.forEach((s, k) => { s.hidden = k !== cur; s.classList.toggle('in', k === cur && !!opts.animate); });
+  app.classList.toggle('dawn', steps[cur].dataset.side === 'dawn');
+  $('theme').content = steps[cur].dataset.side === 'dawn' ? '#FBE3CF' : '#1E2749';
+  $('count').textContent = `${cur + 1} of ${steps.length}`;
+  $('fill').style.width = ((cur + 1) / steps.length * 100) + '%';
+  $('back').hidden = cur === 0;
+  $('intro').hidden = cur !== 0;
+  $('private').hidden = cur !== LAST;
+  $('msg').textContent = '';
+  nextLabel();
+  fields(cur).forEach(f => { if (f.tagName === 'TEXTAREA') grow(f); });
+  if (opts.focus) { const f = fields(cur)[0]; if (f) f.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+  saveDraft();
+}
+
+/* A draft kept on this device, so a reload does not lose answers. */
+const KEY = 'years-turn-draft-v2';
+let startAt = 0;
+try {
+  const d = JSON.parse(localStorage.getItem(KEY) || '{}');
+  IDS.forEach(i => { if (typeof d[i] === 'string') $(i).value = d[i]; });
+  if (Number.isInteger(d._step)) startAt = d._step;
+} catch (e) {}
+function saveDraft() {
+  try { localStorage.setItem(KEY, JSON.stringify({ ...Object.fromEntries(IDS.map(i => [i, $(i).value])), _step: cur })); } catch (e) {}
+}
+show(startAt);
+
+document.addEventListener('input', e => {
+  if (e.target.tagName === 'TEXTAREA') grow(e.target);
+  nextLabel(); saveDraft(); $('msg').textContent = '';
+});
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fields(cur).forEach(f => { if (f.tagName === 'TEXTAREA') grow(f); }));
+
+function forward() { if (cur === LAST) make(); else show(cur + 1, { focus: true, animate: true }); }
+$('next').addEventListener('click', forward);
+$('back').addEventListener('click', () => show(cur - 1, { focus: true, animate: true }));
+app.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.isComposing || !e.target.matches('input,textarea')) return;
+  e.preventDefault();
+  const f = fields(cur), k = f.indexOf(e.target);
+  if (k > -1 && k < f.length - 1) f[k + 1].focus(); else forward();
+});
+
+/* ---------- The picture ---------- */
+const C = { night:'#1E2749', dawn:'#FBE3CF', star:'#F4EFE6', lilac:'#B4B3DA', ink:'#1E2749', soft:'#5B5F86', sun:'#F4A93B' };
+const SANS = '"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif';
+const HAND = '"Caveat","Bradley Hand","Segoe Print",cursive';
+const W = 1080, H = 1920, SEAM = 1130, X = 72, CW = 936, STEP = 52;
+const val = id => $(id).value.replace(/\s+/g, ' ').trim();
+
+function wrap(ctx, text, maxW) {
+  const lines = []; let line = '';
+  for (let w of text.split(' ')) {
+    while (ctx.measureText(w).width > maxW) {
+      let i = w.length;
+      while (i > 1 && ctx.measureText(w.slice(0, i)).width > maxW) i--;
+      if (line) { lines.push(line); line = ''; }
+      lines.push(w.slice(0, i)); w = w.slice(i);
+    }
+    const t = line ? line + ' ' + w : w;
+    if (ctx.measureText(t).width <= maxW) line = t; else { lines.push(line); line = w; }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+function fit(ctx, text, maxW, maxLines, size, min, weight) {
+  for (let s = size; s >= min; s -= 2) {
+    ctx.font = `${weight} ${s}px ${HAND}`;
+    const l = wrap(ctx, text, maxW);
+    if (l.length <= maxLines) return l;
+  }
+  const l = wrap(ctx, text, maxW).slice(0, maxLines);
+  let last = l[maxLines - 1];
+  while (last.length > 1 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+  l[maxLines - 1] = last + '…';
+  return l;
+}
+function block(ctx, y, label, answer, n, night) {
+  ctx.textAlign = 'left';
+  ctx.font = `500 27px ${SANS}`;
+  ctx.fillStyle = night ? C.lilac : C.soft;
+  ctx.fillText(label, X, y + 26);
+  ctx.fillStyle = night ? 'rgba(180,179,218,.38)' : 'rgba(30,39,73,.24)';
+  for (let i = 0; i < n; i++) ctx.fillRect(X, y + 76 + STEP * i + 12, CW, 2);
+  const text = night ? C.star : C.ink;
+  if (Array.isArray(answer)) {
+    answer.forEach((a, i) => {
+      const by = y + 76 + STEP * i;
+      ctx.fillStyle = C.sun; ctx.beginPath(); ctx.arc(X + 8, by - 13, 6, 0, Math.PI * 2); ctx.fill();
+      if (a) { ctx.fillStyle = text; const l = fit(ctx, a, CW - 34, 1, 46, 32, 600); ctx.fillText(l[0], X + 34, by); }
+    });
+  } else if (answer) {
+    ctx.fillStyle = text;
+    fit(ctx, answer, CW, n, 46, 32, 600).forEach((t, i) => ctx.fillText(t, X, y + 76 + STEP * i));
+  }
+  return y + 36 + STEP * n + 34;
+}
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+function draw() {
+  const ctx = $('cv').getContext('2d');
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = C.night; ctx.fillRect(0, 0, W, SEAM);
+  ctx.fillStyle = C.dawn; ctx.fillRect(0, SEAM, W, H - SEAM);
+
+  const r = rng(Y0);
+  for (let i = 0; i < 80; i++) {
+    const x = 20 + r() * 1040, y = 16 + r() * (SEAM - 70), rad = 1 + r() * 1.9, a = .18 + r() * .5;
+    ctx.fillStyle = `rgba(244,239,230,${a.toFixed(2)})`;
+    ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
+  }
+
+  /* The year behind */
+  ctx.textAlign = 'left';
+  ctx.font = `800 140px ${SANS}`; ctx.fillStyle = C.star;
+  ctx.fillText(String(Y0), X - 6, 186);
+  let nw = ctx.measureText(String(Y0)).width;
+  ctx.font = `500 30px ${SANS}`; ctx.fillStyle = C.lilac;
+  ctx.fillText('looking back', X + nw + 14, 186);
+
+  const name = val('name');
+  if (name) {
+    const who = name + (/s$/i.test(name) ? '’' : '’s') + ' year';
+    ctx.fillStyle = C.star; ctx.textAlign = 'right';
+    const l = fit(ctx, who, 430, 1, 66, 38, 700);
+    ctx.fillText(l[0], X + CW, 116);
+  }
+
+  let y = 250;
+  y = block(ctx, y, 'My song of the year', val('song'), 1, true);
+  y = block(ctx, y, 'A happy surprise', val('surprise'), 2, true);
+  y = block(ctx, y, 'Three wins I’m celebrating', [val('win1'), val('win2'), val('win3')], 3, true);
+  y = block(ctx, y, 'Someone I’m grateful for, and why', val('grateful'), 2, true);
+  y = block(ctx, y, 'Something this year taught me', val('taught'), 2, true);
+
+  /* The sun on the seam */
+  const sx = 884, sy = SEAM + 112, sr = 126;
+  ctx.fillStyle = 'rgba(244,169,59,.24)'; ctx.beginPath(); ctx.arc(sx, sy, sr + 22, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = C.sun; ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+  const word = val('word');
+  if (word) {
+    ctx.textAlign = 'center';
+    ctx.font = `500 23px ${SANS}`; ctx.fillStyle = C.ink;
+    ctx.fillText('my word', sx, sy - 44);
+    const l = fit(ctx, word, 206, 1, 78, 30, 700);
+    ctx.fillText(l[0], sx, sy + 34);
+  }
+
+  /* The year ahead */
+  ctx.textAlign = 'left';
+  ctx.font = `800 140px ${SANS}`; ctx.fillStyle = C.ink;
+  ctx.fillText(String(Y1), X - 6, SEAM + 172);
+  nw = ctx.measureText(String(Y1)).width;
+  ctx.font = `500 30px ${SANS}`; ctx.fillStyle = C.soft;
+  ctx.fillText('looking ahead', X + nw + 14, SEAM + 172);
+
+  y = SEAM + 232;
+  y = block(ctx, y, 'What I’m most excited for', val('excited'), 2, false);
+  y = block(ctx, y, 'One thing I want more of', val('more'), 1, false);
+  y = block(ctx, y, 'My dream for five years from now', val('dream'), 2, false);
+
+  ctx.font = `400 24px ${SANS}`; ctx.fillStyle = C.soft;
+  ctx.textAlign = 'left';
+  ctx.fillText('Written ' + now.toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' }), X, H - 48);
+  ctx.textAlign = 'right';
+  ctx.fillText('Year’s turn', X + CW, H - 48);
+}
+
+async function fontsReady() {
+  if (!document.fonts || !document.fonts.load) return;
+  const want = ['600 46px Caveat', '700 66px Caveat', '500 27px "Bricolage Grotesque"', '800 140px "Bricolage Grotesque"', '400 24px "Bricolage Grotesque"'];
+  try { await Promise.race([Promise.all(want.map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 3000))]); } catch (e) {}
+}
+
+let blob = null;
+const fileName = () => `my-${Y0}-on-one-page.png`;
+
+async function make() {
+  if (!IDS.some(i => i !== 'name' && val(i))) { $('msg').textContent = 'Go back and answer at least one question first.'; return; }
+  const b = $('next'); b.disabled = true; b.textContent = 'Making your page…';
+  try {
+    await fontsReady();
+    draw();
+    const cv = $('cv');
+    $('card').src = cv.toDataURL('image/png');
+    blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+    $('note').textContent = `I put my ${Y0} on one page. Here is mine. I would love to read yours. It takes five minutes.` + (LINK ? ' ' + LINK : '');
+    $('save-msg').textContent = '';
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    app.hidden = true; $('result').hidden = false; $('theme').content = '#1E2749';
+    window.scrollTo(0, 0);
+    $('result-title').focus({ preventScroll: true });
+  } catch (e) {
+    $('msg').textContent = 'The picture could not be made. Reload the page and try again. Your answers are kept.';
+  }
+  b.disabled = false; nextLabel();
+}
+
+$('edit').addEventListener('click', () => { $('result').hidden = true; app.hidden = false; show(0); window.scrollTo(0, 0); });
+
+$('copy').addEventListener('click', async () => {
+  const b = $('copy');
+  try {
+    await navigator.clipboard.writeText($('note').textContent);
+    b.textContent = 'Note copied';
+    setTimeout(() => { b.textContent = 'Copy note'; }, 2200);
+  } catch (e) {
+    const sel = getSelection(), range = document.createRange();
+    range.selectNodeContents($('note')); sel.removeAllRanges(); sel.addRange(range);
+    b.textContent = 'Press and hold the note to copy it';
+    setTimeout(() => { b.textContent = 'Copy note'; }, 3200);
+  }
+});
+
+/* Save: the phone's share sheet (it has Save Image), or a plain download. */
+$('save').addEventListener('click', async () => {
+  if (!blob) return;
+  const file = new File([blob], fileName(), { type: 'image/png' });
+  const touch = matchMedia('(pointer: coarse)').matches;
+  if (touch && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try {
+    const a = document.createElement('a'), url = URL.createObjectURL(blob);
+    a.href = url; a.download = fileName();
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    $('save-msg').textContent = touch ? 'If nothing happened, press and hold the picture to save it.' : 'Picture downloaded.';
+  } catch (e) {
+    $('save-msg').textContent = 'Press and hold the picture to save it.';
+  }
+});
+</script>
+</body>
+</html>
