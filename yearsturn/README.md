@@ -1,4 +1,4 @@
-# Year's turn
+# Reflect and Project
 
 A five-minute year-end reflection for friends. Ten questions, one per screen, then one tall
 picture to save and trade. Personal project, nothing here is Grizzly.

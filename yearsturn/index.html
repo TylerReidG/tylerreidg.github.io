@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Year's turn: one page for your year</title>
-<meta name="description" content="Ten quick questions about your year, one per screen. You finish with one picture to keep, and to trade with a friend.">
+<title>Reflect and Project: one page for your year</title>
+<meta name="description" content="Reflect on your year and project the next one. Ten quick questions, one per screen, then one picture to keep and to trade with a friend.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1E2749" id="theme">
 <meta property="og:type" content="website">
-<meta property="og:title" content="One page for your year">
-<meta property="og:description" content="Ten quick questions. Five minutes. One picture to keep, and to trade with a friend.">
+<meta property="og:title" content="Reflect and Project">
+<meta property="og:description" content="Reflect on your year. Project the next one. Ten quick questions, then one picture to trade with a friend.">
 <meta property="og:url" content="https://tylerreidg.github.io/yearsturn/">
 <meta property="og:image" content="https://tylerreidg.github.io/yearsturn/share.png">
 <meta property="og:image:width" content="1200">
@@ -81,10 +81,10 @@ input.ans{height:42px}textarea.ans{height:84px}
 </style>
 <main class="app" id="app">
   <div class="col">
-    <div class="top"><span>Year's turn</span><span class="count" id="count">1 of 10</span></div>
+    <div class="top"><span>Reflect and Project</span><span class="count" id="count">1 of 10</span></div>
     <div class="track"><div class="fill" id="fill"></div></div>
 
-    <p class="intro" id="intro">Ten quick questions about your year. You finish with one picture to keep, and to trade with a friend.</p>
+    <p class="intro" id="intro">Reflect on <span data-y="0">2026</span>. Project <span data-y="1">2027</span>. Ten quick questions, then one picture to keep and to trade with a friend.</p>
 
     <section class="step" data-side="night">
       <label class="ask" for="chapter">If <span data-y="0">2026</span> were a chapter, what would you call it?</label>
@@ -316,7 +316,7 @@ function draw() {
   ctx.fillText(String(Y0), X - 6, 186);
   let nw = ctx.measureText(String(Y0)).width;
   ctx.font = `500 30px ${SANS}`; ctx.fillStyle = C.lilac;
-  ctx.fillText('looking back', X + nw + 14, 186);
+  ctx.fillText('reflect', X + nw + 14, 186);
 
   const name = val('name');
   if (name) {
@@ -352,7 +352,7 @@ function draw() {
   ctx.fillText(String(Y1), X - 6, SEAM + 172);
   nw = ctx.measureText(String(Y1)).width;
   ctx.font = `500 30px ${SANS}`; ctx.fillStyle = C.soft;
-  ctx.fillText('looking ahead', X + nw + 14, SEAM + 172);
+  ctx.fillText('project', X + nw + 14, SEAM + 172);
 
   y = SEAM + 232;
   y = block(ctx, y, 'What I’m looking forward to most', val('excited'), 2, false);
@@ -363,7 +363,7 @@ function draw() {
   ctx.textAlign = 'left';
   ctx.fillText('Written ' + now.toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' }), X, H - 48);
   ctx.textAlign = 'right';
-  ctx.fillText('Year’s turn', X + CW, H - 48);
+  ctx.fillText('Reflect and Project', X + CW, H - 48);
 }
 
 async function fontsReady() {
