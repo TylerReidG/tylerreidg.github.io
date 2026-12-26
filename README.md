@@ -4,7 +4,7 @@ Every folder here is a small web page, published free with GitHub Pages from the
 GitHub account TylerReidG (repo `TylerReidG/tylerreidg.github.io`). Nothing here is Grizzly.
 
 - `vanclanperu2027/index.html` -> https://tylerreidg.github.io/vanclanperu2027/
-- `yearsturn/index.html` -> https://tylerreidg.github.io/yearsturn/ (Reflect and Project: year-end reflection page for friends)
+- `yearsturn/` -> redirect to https://reflectandproject.app (Reflect and Project moved to its own site on 2026-12-25, repository TylerReidG/reflectandproject)
 - `peru-2027/` -> redirect to /vanclanperu2027/ (old link, kept so shared links still work)
 - The Qué Pasa events calendar moved to its own site, https://quepasaatitlan.com (repository TylerReidG/quepasaatitlan). The old `que-pasa/` folder was removed on 2026-12-20.
 
